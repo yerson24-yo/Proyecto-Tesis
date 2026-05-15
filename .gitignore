@@ -1,1 +1,7 @@
 venv/
+__pycache__/
+*.py[cod]
+.env
+.venv/
+audios_recibidos/*
+!audios_recibidos/.gitkeep

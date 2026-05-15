@@ -79,7 +79,7 @@ La IP interna de WSL puede cambiar después de reiniciar WSL o Windows. Si eso o
 
 ### Frontend
 
-Archivo: [frontend/index.html](/home/abraham/proy_ia_security/frontend/index.html:1)
+Archivo: [frontend/index.html](/home/yerson/proy_ia_security/frontend/index.html:1)
 
 - HTML + JavaScript vanilla
 - Diseñado para abrir la grabadora nativa del navegador Android con `accept="audio/*"` y `capture`
@@ -95,7 +95,7 @@ const HOST = "http://192.168.0.2:8000";
 
 ### Backend
 
-Archivo: [backend/app_api.py](/home/abraham/proy_ia_security/backend/app_api.py:1)
+Archivo: [backend/app_api.py](/home/yerson/proy_ia_security/backend/app_api.py:1)
 
 Responsabilidades:
 
@@ -208,7 +208,7 @@ Payloads esperados:
 {
   "ok": true,
   "filename": "20250331-153045_audio.webm",
-  "saved_path": "/home/abraham/proy_ia_security/audios_recibidos/20250331-153045_audio.webm",
+  "saved_path": "/home/yerson/proy_ia_security/audios_recibidos/20250331-153045_audio.webm",
   "content_type": "audio/webm",
   "texto_transcrito": "prende la luz, me siento alegre",
   "ia_raw": "{ ... respuesta completa de Qwen2 ... }",
@@ -252,7 +252,7 @@ Payloads esperados:
 ### 1. Activar el entorno virtual
 
 ```bash
-cd /home/abraham/proy_ia_security
+cd /home/yerson/proy_ia_security
 source venv/bin/activate
 ```
 
@@ -364,8 +364,10 @@ proy_ia_security/
 ├── frontend/
 │   └── index.html
 ├── audios_recibidos/
-├── venv/
-└── README.md
+│   └── .gitkeep
+├── AGENTS.md
+├── README.md
+└── requirements.txt
 ```
 
 ## Dependencias usadas hoy
@@ -380,10 +382,10 @@ proy_ia_security/
 - modelo `qwen2:7b-instruct-q4_0`
 - Mosquitto
 
-Instalación manual actual:
+Instalación:
 
 ```bash
-pip install fastapi uvicorn openai-whisper whisper-timestamped paho-mqtt python-multipart
+pip install -r requirements.txt
 ```
 
 ## Notas para retomarlo rápido

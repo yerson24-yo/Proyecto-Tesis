@@ -5,6 +5,7 @@
 from fastapi import FastAPI, File, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime
+from pathlib import Path
 import os
 import subprocess
 import json
@@ -21,6 +22,9 @@ MQTT_SERVER = "127.0.0.1"          # IP del servidor actual (Ubuntu)
 MQTT_PORT = 1883
 MQTT_TOPIC_LED = "casa/esp32/led"     # Topic para LED simple
 MQTT_TOPIC_RGB = "casa/esp32/rgb"     # Topic para RGB (emociones)
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+AUDIO_SAVE_DIR = BASE_DIR / "audios_recibidos"
 
 # Crear cliente MQTT global
 mqtt_client = mqtt.Client()
@@ -147,13 +151,12 @@ def send_mqtt_rgb(action: str) -> bool:
 @app.post("/voice-intent")
 async def voice_intent(audio: UploadFile = File(...)):
     # Ruta donde se guardarán los audios
-    save_dir = "/home/abraham/proy_ia_security/audios_recibidos"
-    os.makedirs(save_dir, exist_ok=True)
+    os.makedirs(AUDIO_SAVE_DIR, exist_ok=True)
 
     # Crear nombre único con fecha y hora
     timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     filename = f"{timestamp}_{audio.filename}"
-    file_path = os.path.join(save_dir, filename)
+    file_path = AUDIO_SAVE_DIR / filename
 
     # Leer y guardar el contenido
     with open(file_path, "wb") as f:
@@ -168,7 +171,7 @@ async def voice_intent(audio: UploadFile = File(...)):
     texto_transcrito = ""
     if es_audio:
         try:
-            result = transcribe(whisper_model, file_path)
+            result = transcribe(whisper_model, str(file_path))
             texto_transcrito = result.get("text", "").strip()
         except Exception as e:
             print("Error Whisper:", e)
@@ -264,7 +267,7 @@ async def voice_intent(audio: UploadFile = File(...)):
     return {
         "ok": True,
         "filename": filename,
-        "saved_path": file_path,
+        "saved_path": str(file_path),
         "content_type": content_type,
         "texto_transcrito": texto_transcrito,
         "ia_raw": ia_raw,       # respuesta completa del modelo

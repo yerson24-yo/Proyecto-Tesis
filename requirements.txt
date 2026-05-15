@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+openai-whisper
+whisper-timestamped
+paho-mqtt
+python-multipart
